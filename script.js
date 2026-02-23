@@ -1,40 +1,35 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const actionBtn = document.getElementById('actionBtn');
-    const welcomeMsg = document.getElementById('welcomeMsg');
-    const nav = document.querySelector('.navbar');
-
-    // Button Interaction
-    if (actionBtn) {
-        actionBtn.addEventListener('click', () => {
-            actionBtn.style.opacity = '0';
-            setTimeout(() => {
-                actionBtn.classList.add('d-none');
-                welcomeMsg.classList.remove('d-none');
-            }, 300);
+function toggleDesc(button) {
+    // Düymənin olduğu kartın içindəki extra-info divini tapırıq
+    const infoBox = button.nextElementSibling;
+    
+    // Əgər basılan artıq açıqdırsa, onu bağla
+    if (infoBox.classList.contains('active')) {
+        infoBox.classList.remove('active');
+        button.innerText = "Məlumat";
+    } else {
+        // Əvvəlcə bütün digər açıq məlumatları bağla (səliqəli görünüş üçün)
+        document.querySelectorAll('.extra-info').forEach(box => {
+            box.classList.remove('active');
+            // Digər düymələrin yazısını da sıfırla
+            box.previousElementSibling.innerText = "Məlumat";
         });
+
+        // Seçiləni aç və yazısını dəyiş
+        infoBox.classList.add('active');
+        button.innerText = "Bağla";
     }
+}
 
-    // Scroll Effects
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-            nav.style.padding = '10px 0';
-            nav.style.background = 'rgba(9, 44, 58, 0.98)';
-            nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.3)';
-        } else {
-            nav.style.padding = '15px 0';
-            nav.style.background = 'rgba(9, 44, 58, 0.9)';
-            nav.style.boxShadow = 'none';
-        }
-    });
-
-    // Smooth Scrolling
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const target = document.querySelector(this.getAttribute('href'));
-            if (target) {
-                target.scrollIntoView({ behavior: 'smooth' });
-            }
-        });
+// Səhifə yüklənəndə animasiya effekti (opsional)
+document.addEventListener('DOMContentLoaded', () => {
+    const cards = document.querySelectorAll('.team-card');
+    cards.forEach((card, index) => {
+        card.style.opacity = "0";
+        card.style.transform = "translateY(20px)";
+        setTimeout(() => {
+            card.style.transition = "all 0.6s ease";
+            card.style.opacity = "1";
+            card.style.transform = "translateY(0)";
+        }, index * 100);
     });
 });
